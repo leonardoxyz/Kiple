@@ -103,3 +103,54 @@ export const TIPO_DESLIGAMENTO_OPTIONS: TipoDesligamento[] = [
   "termino_contrato",
   "outro",
 ];
+
+export type FeedbackStatus = "draft" | "submitted";
+
+export interface PerformanceActionPlan {
+  id: number;
+  feedback_id: number;
+  action: string;
+  due_date: string;
+  responsible_id: number | null;
+  completed: boolean;
+  responsavel_nome?: string | null;
+}
+
+export interface PerformanceFeedback {
+  id: number;
+  collaborator_id: number;
+  evaluator_id: number;
+  evaluation_period: string;
+  strengths: string | null;
+  improvements: string | null;
+  status: FeedbackStatus;
+  version: number;
+  data_criacao: string;
+  data_atualizacao: string;
+  collaborator_nome?: string | null;
+  evaluator_nome?: string | null;
+  action_plans: PerformanceActionPlan[];
+}
+
+export interface PerformanceActionPlanInput {
+  action: string;
+  due_date: string;
+  responsible_id: number | null;
+}
+
+export interface PerformanceFeedbackInput {
+  collaborator_id: number;
+  evaluator_id: number;
+  evaluation_period: string;
+  strengths: string;
+  improvements: string;
+  action_plans: PerformanceActionPlanInput[];
+}
+
+export const FEEDBACK_STATUS_OPTIONS: FeedbackStatus[] = ["draft", "submitted"];
+
+export const EVALUATION_PERIOD_OPTIONS: string[] = (() => {
+  const years = [2024, 2025, 2026, 2027];
+  const quarters = ["Q1", "Q2", "Q3", "Q4"];
+  return years.flatMap((y) => quarters.map((q) => `${q} ${y}`));
+})();

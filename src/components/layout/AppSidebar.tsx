@@ -1,4 +1,4 @@
-﻿import { BarChart3, BriefcaseMedical, Building2, UserCircle2, FileClock, Settings, LogOut } from "lucide-react";
+﻿import { BarChart3, BriefcaseMedical, Building2, UserCircle2, FileClock, MessageSquare, Settings, LogOut } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/contexts/AuthContext";
 import {
@@ -21,6 +21,7 @@ const navItems = [
   { title: "Departamentos", url: "/departamentos", icon: Building2, description: "Gestão de departamentos" },
   { title: "Benefícios", url: "/beneficios", icon: BriefcaseMedical, description: "Cadastro e gestão de benefícios" },
   { title: "Desligamentos", url: "/desligamentos", icon: FileClock, description: "Controle de desligamentos" },
+  { title: "Feedbacks", url: "/feedbacks", icon: MessageSquare, description: "Feedbacks de performance" },
 ];
 
 const bottomItems = [{ title: "Configurações", url: "/configuracoes", icon: Settings, description: "Preferências do sistema" }];

@@ -10,6 +10,7 @@ import EmployeesPage from "./pages/Employees";
 import BenefitsPage from "./pages/Benefits";
 import DepartmentsPage from "./pages/Departments";
 import TerminationsPage from "./pages/Terminations";
+import FeedbacksPage from "./pages/Feedbacks";
 import SettingsPage from "./pages/Settings";
 import DatabaseSetupPage from "./pages/DatabaseSetup";
 import Login from "./pages/Login";
@@ -31,6 +32,7 @@ const App = () => (
             <Route path="/beneficios" element={<ProtectedRoute><BenefitsPage /></ProtectedRoute>} />
             <Route path="/departamentos" element={<ProtectedRoute><DepartmentsPage /></ProtectedRoute>} />
             <Route path="/desligamentos" element={<ProtectedRoute><TerminationsPage /></ProtectedRoute>} />
+            <Route path="/feedbacks" element={<ProtectedRoute><FeedbacksPage /></ProtectedRoute>} />
             <Route path="/configuracoes" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
             <Route path="/setup-banco" element={<ProtectedRoute><DatabaseSetupPage /></ProtectedRoute>} />
             <Route path="/equipes" element={<Navigate to="/departamentos" replace />} />
